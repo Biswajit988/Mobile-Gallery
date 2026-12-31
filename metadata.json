@@ -1,0 +1,6 @@
+{
+  "name": "POS Management Plus",
+  "description": "Offline-first retail point of sale, billing, inventory, customer and supplier khata ledger, expense tracking, utilities, and financial reports workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
