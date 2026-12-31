@@ -160,7 +160,7 @@ export function InventoryHistory({
       {activeTab === 'inventory' ? (
         <>
           {/* Vibrant KPI Summary Strip + Add Product action */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <KpiCard
               tone="blue"
               icon={IndianRupee}
@@ -185,9 +185,9 @@ export function InventoryHistory({
                 <button
                   type="button"
                   onClick={openAddModal}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 text-xs font-bold text-orange-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-orange-50"
+                  className="inline-flex h-6 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-white px-2 text-[9px] font-bold text-orange-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-orange-50 sm:h-9 sm:gap-1.5 sm:rounded-lg sm:px-3.5 sm:text-xs"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
                   Add Product
                 </button>
               }
@@ -196,30 +196,31 @@ export function InventoryHistory({
 
           {/* Search, category pills & filters */}
           <div className="pro-card overflow-hidden">
-            <div className="space-y-3 border-b border-slate-200 p-3.5 dark:border-slate-800">
-              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <div className="space-y-2.5 border-b border-slate-200 p-2.5 sm:space-y-3 sm:p-3.5 dark:border-slate-800">
+              <div className="flex flex-row items-center gap-2 sm:gap-2.5">
+                <div className="relative min-w-0 flex-1">
+                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 sm:left-3 sm:h-4 sm:w-4" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search by product name, SKU, or category..."
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-950"
+                    className="h-8 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-2.5 text-xs outline-none focus:border-blue-500 sm:h-9 sm:pl-9 sm:pr-3 sm:text-sm dark:border-slate-700 dark:bg-slate-950"
                   />
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setLowStockOnly((v) => !v)}
-                  className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2 text-[10px] font-medium transition-colors sm:h-9 sm:gap-1.5 sm:px-3 sm:text-xs ${
                     lowStockOnly
                       ? 'border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
                   }`}
                 >
-                  <AlertTriangle className="h-3.5 w-3.5" />
-                  Low Stock Only
+                  <AlertTriangle className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                  <span className="sm:hidden">Low Stock</span>
+                  <span className="hidden sm:inline">Low Stock Only</span>
                 </button>
               </div>
 

@@ -333,7 +333,7 @@ export function ReportsModule({
       </div>
 
       {/* Summary KPIs */}
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
         <KpiCard
           tone="blue"
           icon={IndianRupee}
@@ -345,7 +345,7 @@ export function ReportsModule({
           icon={Wallet}
           label="Paid / Due"
           value={
-            <span className="text-sm sm:text-base">
+            <span className="text-[10px] sm:text-base">
               {formatINR(financials.paid)}{' '}
               <span className="opacity-70">/</span>{' '}
               {formatINR(financials.due)}
@@ -361,9 +361,9 @@ export function ReportsModule({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex h-8 items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-[11px] font-bold text-orange-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-orange-50"
+              className="inline-flex h-5 items-center justify-center gap-0.5 whitespace-nowrap rounded-md bg-white px-1.5 text-[9px] font-bold text-orange-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-orange-50 sm:h-8 sm:gap-1 sm:rounded-lg sm:px-2.5 sm:text-[11px]"
             >
-              <Download className="h-3 w-3" />
+              <Download className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
               CSV
             </button>
           }
@@ -377,13 +377,13 @@ export function ReportsModule({
             <button
               type="button"
               onClick={() => onPrintReport(buildReportExport())}
-              className={`inline-flex h-8 items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-white px-2.5 text-[11px] font-bold shadow-sm transition-transform hover:-translate-y-0.5 ${
+              className={`inline-flex h-5 items-center justify-center gap-0.5 whitespace-nowrap rounded-md bg-white px-1.5 text-[9px] font-bold shadow-sm transition-transform hover:-translate-y-0.5 sm:h-8 sm:gap-1 sm:rounded-lg sm:px-2.5 sm:text-[11px] ${
                 financials.netProfit >= 0
                   ? 'text-emerald-600 hover:bg-emerald-50'
                   : 'text-rose-600 hover:bg-rose-50'
               }`}
             >
-              <Printer className="h-3 w-3" />
+              <Printer className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
               Print
             </button>
           }

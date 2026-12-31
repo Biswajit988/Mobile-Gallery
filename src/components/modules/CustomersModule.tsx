@@ -98,7 +98,7 @@ export function CustomersModule({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <KpiCard tone="blue" icon={Users} label="Total Customers" value={totals.count} />
         <KpiCard
           tone="emerald"
@@ -118,9 +118,9 @@ export function CustomersModule({
                 setEditing(emptyCustomer());
                 setModalOpen(true);
               }}
-              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 text-xs font-bold text-rose-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-rose-50"
+              className="inline-flex h-6 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-white px-2 text-[9px] font-bold text-rose-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-rose-50 sm:h-9 sm:gap-1.5 sm:rounded-lg sm:px-3.5 sm:text-xs"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
               Add Customer
             </button>
           }
@@ -128,27 +128,28 @@ export function CustomersModule({
       </div>
 
       <div className="pro-card overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center dark:border-slate-800">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <div className="flex flex-row items-center gap-2 border-b border-slate-200 p-2.5 sm:gap-3 sm:p-4 dark:border-slate-800">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 sm:left-3 sm:h-4 sm:w-4" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, phone, or address..."
-              className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-950"
+              className="h-8 w-full rounded-lg border border-slate-200 bg-slate-50 pl-8 pr-2.5 text-xs outline-none focus:border-blue-500 sm:h-9 sm:pl-9 sm:pr-3 sm:text-sm dark:border-slate-700 dark:bg-slate-950"
             />
           </div>
           <button
             type="button"
             onClick={() => setDueOnly((v) => !v)}
-            className={`h-9 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors ${
+            className={`h-8 shrink-0 whitespace-nowrap rounded-lg border px-2 text-[10px] font-medium transition-colors sm:h-9 sm:px-3 sm:text-xs ${
               dueOnly
                 ? 'border-red-500 bg-red-500/15 text-red-700 dark:text-red-300'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
             }`}
           >
-            Due Balance Only
+            <span className="sm:hidden">Due Only</span>
+            <span className="hidden sm:inline">Due Balance Only</span>
           </button>
         </div>
 

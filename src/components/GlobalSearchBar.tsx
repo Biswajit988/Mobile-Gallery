@@ -29,7 +29,6 @@ interface SearchHit {
 export function GlobalSearchBar({ db, onNavigate }: GlobalSearchBarProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -38,12 +37,10 @@ export function GlobalSearchBar({ db, onNavigate }: GlobalSearchBarProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setMobileExpanded(true);
         setOpen(true);
         window.setTimeout(() => inputRef.current?.focus(), 20);
       } else if (e.key === 'Escape') {
         setOpen(false);
-        setMobileExpanded(false);
         inputRef.current?.blur();
       }
     };
@@ -188,38 +185,15 @@ export function GlobalSearchBar({ db, onNavigate }: GlobalSearchBarProps) {
   const handleSelect = (hit: SearchHit) => {
     onNavigate(hit.tab);
     setOpen(false);
-    setMobileExpanded(false);
     setQuery('');
   };
 
   return (
-    <div ref={containerRef} className="relative flex flex-1 items-center justify-center">
-      {/* Mobile search trigger icon */}
-      {!mobileExpanded && (
-        <button
-          type="button"
-          onClick={() => {
-            setMobileExpanded(true);
-            setOpen(true);
-            window.setTimeout(() => inputRef.current?.focus(), 30);
-          }}
-          aria-label="Open global search"
-          className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 lg:hidden"
-        >
-          <Search className="h-4 w-4" />
-        </button>
-      )}
-
-      {/* Search bar (always visible on desktop, overlay expanded on mobile) */}
-      <div
-        className={`${
-          mobileExpanded
-            ? 'fixed inset-x-3 top-2.5 z-50 flex'
-            : 'hidden lg:flex'
-        } w-full max-w-xl items-center`}
-      >
+    <div ref={containerRef} className="relative flex min-w-0 flex-1 items-center justify-center">
+      {/* Unified Search Bar (always visible — smoothly compressed on narrow viewports) */}
+      <div className="flex w-full max-w-xl items-center">
         <div className="relative w-full">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 sm:left-3.5 sm:h-4 sm:w-4" />
           <input
             ref={inputRef}
             type="text"
@@ -230,7 +204,7 @@ export function GlobalSearchBar({ db, onNavigate }: GlobalSearchBarProps) {
               setOpen(true);
             }}
             placeholder="Search products, customers, invoices, orders..."
-            className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-20 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15 dark:border-slate-700/80 dark:bg-[#0b1228] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-[#0f1730]"
+            className="h-8 w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-8 text-xs text-slate-900 placeholder:text-slate-400 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/15 dark:border-slate-700/80 dark:bg-[#0b1228] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-[#0f1730] sm:h-9 sm:pl-10 sm:pr-20 sm:text-sm"
           />
 
           <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
@@ -250,21 +224,6 @@ export function GlobalSearchBar({ db, onNavigate }: GlobalSearchBarProps) {
               <kbd className="hidden rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400 dark:border-slate-700 dark:bg-slate-900 sm:inline-block">
                 Ctrl K
               </kbd>
-            )}
-
-            {mobileExpanded && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileExpanded(false);
-                  setOpen(false);
-                  setQuery('');
-                }}
-                aria-label="Close search"
-                className="rounded-lg p-1 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 lg:hidden"
-              >
-                <X className="h-4 w-4" />
-              </button>
             )}
           </div>
 

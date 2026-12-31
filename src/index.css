@@ -12,12 +12,6 @@
     font-size: 13.5px;
   }
 
-  @media (max-width: 640px) {
-    html {
-      font-size: 14px;
-    }
-  }
-
   .dark body {
     letter-spacing: 0.005em;
   }
@@ -79,6 +73,31 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Proportional desktop-style compression for Dashboard overview & KPI grids */
+.dashboard-compress {
+  zoom: 0.44;
+}
+@media (min-width: 480px) {
+  .dashboard-compress {
+    zoom: 0.56;
+  }
+}
+@media (min-width: 640px) {
+  .dashboard-compress {
+    zoom: 0.72;
+  }
+}
+@media (min-width: 768px) {
+  .dashboard-compress {
+    zoom: 0.8;
+  }
+}
+@media (min-width: 1024px) {
+  .dashboard-compress {
+    zoom: 1;
+  }
 }
 
 /* =========================================================

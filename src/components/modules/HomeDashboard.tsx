@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import {
   AlertTriangle,
-  Barcode,
   BookOpen,
-  Calculator,
   ClipboardList,
   IndianRupee,
   Package,
@@ -311,243 +309,183 @@ export function HomeDashboard({
     { label: 'Udhar', value: metrics.dueSalesTotal, color: 'bg-violet-600' },
   ];
 
-  const mobileQuickActions: {
-    label: string;
-    tab: NavTab;
-    icon: typeof Plus;
-    color: string;
-  }[] = [
-    {
-      label: 'Log Expense',
-      tab: 'expenses',
-      icon: Wallet,
-      color: 'from-amber-500 to-orange-600',
-    },
-    {
-      label: 'Collect Due',
-      tab: 'pos-khata',
-      icon: BookOpen,
-      color: 'from-violet-600 to-purple-700',
-    },
-    {
-      label: 'New Order',
-      tab: 'order-khata',
-      icon: ClipboardList,
-      color: 'from-cyan-500 to-teal-600',
-    },
-    {
-      label: 'Cash Tally',
-      tab: 'utility',
-      icon: Calculator,
-      color: 'from-emerald-500 to-green-600',
-    },
-    {
-      label: 'Barcode',
-      tab: 'utility',
-      icon: Barcode,
-      color: 'from-blue-600 to-indigo-600',
-    },
-  ];
-
   return (
-    <div className="space-y-3.5">
-      {/* 5 Vibrant Gradient KPI Cards (Compact 2x2 on mobile!) */}
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
-        {/* 1. Today's Sales - Royal Blue */}
-        <div
-          onClick={() => onNavigate('sales')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && onNavigate('sales')}
-          className="group flex cursor-pointer flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] p-3.5 text-left text-white shadow-md shadow-blue-600/20 transition-transform hover:-translate-y-0.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-blue-600 shadow-sm">
-                <IndianRupee className="h-4 w-4" />
-              </span>
-              <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-blue-100">
-                Today&apos;s Sales
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNavigate('sales');
-              }}
-              className="hidden h-6 shrink-0 items-center gap-1 rounded-md bg-white px-2 text-[10px] font-bold text-blue-600 shadow-sm hover:bg-blue-50 md:inline-flex"
-            >
-              <Plus className="h-2.5 w-2.5" />
-              Sale
-            </button>
-          </div>
-          <div className="mt-2.5">
-            <p className="font-mono text-lg font-extrabold tabular-nums tracking-tight sm:text-xl">
-              {formatINR(metrics.todaySalesTotal)}
-            </p>
-            <p className="mt-0.5 text-[11px] text-blue-100/90 tabular-nums">
-              {metrics.todayOrders} bills today
-            </p>
-          </div>
-        </div>
-
-        {/* 2. Net Profit - Emerald Green */}
-        <button
-          type="button"
-          onClick={() => onNavigate('reports')}
-          className="group flex flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#10B981] to-[#059669] p-3.5 text-left text-white shadow-md shadow-emerald-600/20 transition-transform hover:-translate-y-0.5"
-        >
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-emerald-600 shadow-sm">
-              <TrendingUp className="h-4 w-4" />
-            </span>
-            <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-emerald-50">
-              Net Profit
-            </span>
-          </div>
-          <div className="mt-2.5">
-            <p className="font-mono text-lg font-extrabold tabular-nums tracking-tight sm:text-xl">
-              {formatINR(metrics.netProfitAllTime)}
-            </p>
-            <p className="mt-0.5 text-[11px] text-emerald-50/90 tabular-nums">
-              Today: {formatINR(metrics.todayNetProfit)}
-            </p>
-          </div>
-        </button>
-
-        {/* 3. Customer Udhar - Rich Violet */}
-        <div
-          onClick={() => onNavigate('pos-khata')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && onNavigate('pos-khata')}
-          className="group flex cursor-pointer flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-3.5 text-left text-white shadow-md shadow-violet-600/20 transition-transform hover:-translate-y-0.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-violet-600 shadow-sm">
-                <BookOpen className="h-4 w-4" />
-              </span>
-              <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-violet-100">
-                Udhar
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNavigate('pos-khata');
-              }}
-              className="hidden h-6 shrink-0 items-center rounded-md bg-white px-2 text-[10px] font-bold text-violet-600 shadow-sm hover:bg-violet-50 md:inline-flex"
-            >
-              Collect
-            </button>
-          </div>
-          <div className="mt-2.5">
-            <p className="font-mono text-lg font-extrabold tabular-nums tracking-tight sm:text-xl">
-              {formatINR(metrics.totalReceivable)}
-            </p>
-            <p className="mt-0.5 text-[11px] text-violet-100/90 tabular-nums">
-              {customers.filter((c) => c.dueBalance > 0).length} pending accounts
-            </p>
-          </div>
-        </div>
-
-        {/* 4. Expenses / Payable - Warm Amber-Orange */}
-        <div
-          onClick={() => onNavigate('suppliers')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && onNavigate('suppliers')}
-          className="group flex cursor-pointer flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#F59E0B] to-[#EA580C] p-3.5 text-left text-white shadow-md shadow-orange-500/20 transition-transform hover:-translate-y-0.5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-orange-600 shadow-sm">
-                <Wallet className="h-4 w-4" />
-              </span>
-              <span className="truncate text-[10px] font-semibold uppercase tracking-wider text-amber-50">
-                Payable / Exp
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onNavigate('expenses');
-              }}
-              className="hidden h-6 shrink-0 items-center gap-0.5 rounded-md bg-white px-2 text-[10px] font-bold text-orange-600 shadow-sm hover:bg-orange-50 md:inline-flex"
-            >
-              <Plus className="h-2.5 w-2.5" />
-              Exp
-            </button>
-          </div>
-          <div className="mt-2.5">
-            <p className="font-mono text-lg font-extrabold tabular-nums tracking-tight sm:text-xl">
-              {formatINR(metrics.totalPayable)}
-            </p>
-            <p className="mt-0.5 text-[11px] text-amber-50/90 tabular-nums">
-              Exp: {formatINR(metrics.totalExpense)}
-            </p>
-          </div>
-        </div>
-
-        {/* 5. Active Orders / Low Stock - Ocean Teal */}
-        <button
-          type="button"
-          onClick={() => onNavigate('order-khata')}
-          className="group col-span-2 flex flex-row items-center justify-between rounded-[14px] bg-gradient-to-br from-[#06B6D4] to-[#0891B2] p-3.5 text-left text-white shadow-md shadow-cyan-600/20 transition-transform hover:-translate-y-0.5 xl:col-span-1 xl:flex-col xl:items-stretch"
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-cyan-600 shadow-sm">
-              <ClipboardList className="h-4 w-4" />
-            </span>
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-50">
-              Orders / Stock
-            </span>
-          </div>
-          <div className="text-right xl:mt-2.5 xl:text-left">
-            <p className="font-mono text-lg font-extrabold tabular-nums tracking-tight sm:text-xl">
-              {metrics.openOrders} Open
-            </p>
-            <p className="mt-0.5 text-[11px] text-cyan-50/90 tabular-nums">
-              {metrics.lowStockProducts.length} low stock alerts
-            </p>
-          </div>
-        </button>
-      </div>
-
-      {/* Mobile Swipeable Quick-Action Strip */}
-      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1 md:hidden">
-        {mobileQuickActions.map((act) => {
-          const Icon = act.icon;
-          return (
-            <button
-              key={act.label}
-              type="button"
-              onClick={() => onNavigate(act.tab)}
-              className="pro-card inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100"
-            >
-              <span
-                className={`flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br ${act.color} text-white`}
+    <div className="dashboard-compress space-y-3.5">
+      {/* 5 Vibrant Gradient KPI Cards — Exact same 1-row layout across desktop & mobile */}
+      <div className="grid grid-cols-5 gap-3">
+          {/* 1. Today's Sales - Royal Blue */}
+          <div
+            onClick={() => onNavigate('sales')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && onNavigate('sales')}
+            className="group flex cursor-pointer flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] p-2.5 text-left text-white shadow-md shadow-blue-600/20 transition-transform hover:-translate-y-0.5 lg:p-3.5"
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5 lg:gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-blue-600 shadow-sm lg:h-8 lg:w-8">
+                  <IndianRupee className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
+                </span>
+                <span className="truncate text-[9.5px] font-semibold uppercase tracking-wider text-blue-100 lg:text-[10px]">
+                  Today&apos;s Sales
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onNavigate('sales');
+                }}
+                className="inline-flex h-5 shrink-0 items-center gap-0.5 rounded-md bg-white px-1.5 text-[9.5px] font-bold text-blue-600 shadow-sm hover:bg-blue-50 lg:h-6 lg:gap-1 lg:px-2 lg:text-[10px]"
               >
-                <Icon className="h-3 w-3" />
+                <Plus className="h-2.5 w-2.5" />
+                Sale
+              </button>
+            </div>
+            <div className="mt-2">
+              <p className="font-mono text-base font-extrabold tabular-nums tracking-tight lg:text-xl">
+                {formatINR(metrics.todaySalesTotal)}
+              </p>
+              <p className="mt-0.5 text-[10px] text-blue-100/90 tabular-nums lg:text-[11px]">
+                {metrics.todayOrders} bills today
+              </p>
+            </div>
+          </div>
+
+          {/* 2. Net Profit - Emerald Green */}
+          <button
+            type="button"
+            onClick={() => onNavigate('reports')}
+            className="group flex flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#10B981] to-[#059669] p-2.5 text-left text-white shadow-md shadow-emerald-600/20 transition-transform hover:-translate-y-0.5 lg:p-3.5"
+          >
+            <div className="flex items-center gap-1.5 lg:gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-emerald-600 shadow-sm lg:h-8 lg:w-8">
+                <TrendingUp className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
               </span>
-              {act.label}
-            </button>
-          );
-        })}
+              <span className="truncate text-[9.5px] font-semibold uppercase tracking-wider text-emerald-50 lg:text-[10px]">
+                Net Profit
+              </span>
+            </div>
+            <div className="mt-2">
+              <p className="font-mono text-base font-extrabold tabular-nums tracking-tight lg:text-xl">
+                {formatINR(metrics.netProfitAllTime)}
+              </p>
+              <p className="mt-0.5 text-[10px] text-emerald-50/90 tabular-nums lg:text-[11px]">
+                Today: {formatINR(metrics.todayNetProfit)}
+              </p>
+            </div>
+          </button>
+
+          {/* 3. Customer Udhar - Rich Violet */}
+          <div
+            onClick={() => onNavigate('pos-khata')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && onNavigate('pos-khata')}
+            className="group flex cursor-pointer flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] p-2.5 text-left text-white shadow-md shadow-violet-600/20 transition-transform hover:-translate-y-0.5 lg:p-3.5"
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5 lg:gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-violet-600 shadow-sm lg:h-8 lg:w-8">
+                  <BookOpen className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
+                </span>
+                <span className="truncate text-[9.5px] font-semibold uppercase tracking-wider text-violet-100 lg:text-[10px]">
+                  Udhar
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onNavigate('pos-khata');
+                }}
+                className="inline-flex h-5 shrink-0 items-center rounded-md bg-white px-1.5 text-[9.5px] font-bold text-violet-600 shadow-sm hover:bg-violet-50 lg:h-6 lg:px-2 lg:text-[10px]"
+              >
+                Collect
+              </button>
+            </div>
+            <div className="mt-2">
+              <p className="font-mono text-base font-extrabold tabular-nums tracking-tight lg:text-xl">
+                {formatINR(metrics.totalReceivable)}
+              </p>
+              <p className="mt-0.5 text-[10px] text-violet-100/90 tabular-nums lg:text-[11px]">
+                {customers.filter((c) => c.dueBalance > 0).length} pending accounts
+              </p>
+            </div>
+          </div>
+
+          {/* 4. Expenses / Payable - Warm Amber-Orange */}
+          <div
+            onClick={() => onNavigate('suppliers')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === 'Enter' && onNavigate('suppliers')}
+            className="group flex cursor-pointer flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#F59E0B] to-[#EA580C] p-2.5 text-left text-white shadow-md shadow-orange-500/20 transition-transform hover:-translate-y-0.5 lg:p-3.5"
+          >
+            <div className="flex items-center justify-between gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5 lg:gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-orange-600 shadow-sm lg:h-8 lg:w-8">
+                  <Wallet className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
+                </span>
+                <span className="truncate text-[9.5px] font-semibold uppercase tracking-wider text-amber-50 lg:text-[10px]">
+                  Payable / Exp
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onNavigate('expenses');
+                }}
+                className="inline-flex h-5 shrink-0 items-center gap-0.5 rounded-md bg-white px-1.5 text-[9.5px] font-bold text-orange-600 shadow-sm hover:bg-orange-50 lg:h-6 lg:px-2 lg:text-[10px]"
+              >
+                <Plus className="h-2.5 w-2.5" />
+                Exp
+              </button>
+            </div>
+            <div className="mt-2">
+              <p className="font-mono text-base font-extrabold tabular-nums tracking-tight lg:text-xl">
+                {formatINR(metrics.totalPayable)}
+              </p>
+              <p className="mt-0.5 text-[10px] text-amber-50/90 tabular-nums lg:text-[11px]">
+                Exp: {formatINR(metrics.totalExpense)}
+              </p>
+            </div>
+          </div>
+
+          {/* 5. Active Orders / Low Stock - Ocean Teal */}
+          <button
+            type="button"
+            onClick={() => onNavigate('order-khata')}
+            className="group flex flex-col justify-between rounded-[14px] bg-gradient-to-br from-[#06B6D4] to-[#0891B2] p-2.5 text-left text-white shadow-md shadow-cyan-600/20 transition-transform hover:-translate-y-0.5 lg:p-3.5"
+          >
+            <div className="flex items-center gap-1.5 lg:gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-cyan-600 shadow-sm lg:h-8 lg:w-8">
+                <ClipboardList className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
+              </span>
+              <span className="truncate text-[9.5px] font-semibold uppercase tracking-wider text-cyan-50 lg:text-[10px]">
+                Orders / Stock
+              </span>
+            </div>
+            <div className="mt-2">
+              <p className="font-mono text-base font-extrabold tabular-nums tracking-tight lg:text-xl">
+                {metrics.openOrders} Open
+              </p>
+              <p className="mt-0.5 text-[10px] text-cyan-50/90 tabular-nums lg:text-[11px]">
+                {metrics.lowStockProducts.length} low stock alerts
+              </p>
+            </div>
+        </button>
       </div>
 
-      {/* Middle 3-Column Analytical Grid */}
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
-        {/* Payment Breakdown Donut Chart */}
-        <div className="pro-card flex flex-col p-4 lg:col-span-4">
-          <div className="mb-2 flex items-center justify-between">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                Payment Breakdown
+      {/* Middle 3-Column Analytical Grid — Exact same horizontal row at every width */}
+      <div className="grid grid-cols-12 gap-3.5">
+          {/* Payment Breakdown Donut Chart */}
+          <div className="pro-card col-span-4 flex flex-col p-3 lg:p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  Payment Breakdown
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Collection mix across completed bills
@@ -583,7 +521,7 @@ export function HomeDashboard({
         </div>
 
         {/* 7-Day Sales vs Expenses Bar Chart */}
-        <div className="pro-card p-4 lg:col-span-5">
+        <div className="pro-card col-span-5 p-3 lg:p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -607,7 +545,7 @@ export function HomeDashboard({
         </div>
 
         {/* Low Stock & Priority Alerts Leaderboard */}
-        <div className="pro-card flex flex-col p-4 lg:col-span-3">
+        <div className="pro-card col-span-3 flex flex-col p-3 lg:p-4">
           <div className="mb-2 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />

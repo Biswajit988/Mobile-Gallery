@@ -11,17 +11,15 @@ import {
   BookOpen,
   Calculator,
   ClipboardList,
-  Home,
   LayoutGrid,
+  Menu,
   Moon,
-  Package,
   Plus,
   ReceiptText,
   Settings as SettingsIcon,
   Sun,
   Truck,
   Users,
-  Wallet,
   Warehouse,
   Wrench,
   X,
@@ -156,16 +154,6 @@ const ALL_NAV_ITEMS: SidebarNavItem[] = [
   SETTINGS_NAV_ITEM,
 ];
 
-const MORE_SHEET_ITEMS: { id: NavTab; label: string; icon: ComponentType<{ className?: string }>; color: string }[] = [
-  { id: 'inventory', label: 'Inventory', icon: Package, color: 'from-blue-500 to-indigo-600' },
-  { id: 'customers', label: 'Customer', icon: Users, color: 'from-emerald-500 to-teal-600' },
-  { id: 'suppliers', label: 'Supplier', icon: Truck, color: 'from-amber-500 to-orange-600' },
-  { id: 'expenses', label: 'Expenses', icon: Wallet, color: 'from-rose-500 to-red-600' },
-  { id: 'utility', label: 'Utility', icon: Wrench, color: 'from-cyan-500 to-sky-600' },
-  { id: 'reports', label: 'Report', icon: BarChart3, color: 'from-violet-500 to-purple-600' },
-  { id: 'settings', label: 'Settings', icon: SettingsIcon, color: 'from-slate-600 to-slate-800' },
-];
-
 export default function App() {
   const [db, setDb] = useState<PosDatabase>(() => loadOrSeedDatabase());
   const [activeTab, setActiveTab] = useState<NavTab>('home');
@@ -173,12 +161,14 @@ export default function App() {
   const [activeSidebarId, setActiveSidebarId] = useState<SidebarEntryId>('home');
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('pos_sidebar_collapsed') === 'true';
+      const saved = localStorage.getItem('pos_sidebar_collapsed');
+      if (saved !== null) return saved === 'true';
     } catch {
-      return false;
+      // noop
     }
+    return typeof window !== 'undefined' && window.innerWidth < 1024;
   });
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [printPayload, setPrintPayload] = useState<PrintPayload | null>(null);
   const [posResetSignal, setPosResetSignal] = useState(0);
@@ -711,13 +701,14 @@ export default function App() {
     if (item.inventorySubTab) {
       setInventorySubTab(item.inventorySubTab);
     }
+    setMobileDrawerOpen(false);
   };
 
   const openOrdersCount = db.pos_order_khata.filter((o) => o.status !== 'Delivered').length;
   const hasCustomerDue = db.pos_customers.some((c) => c.dueBalance > 0);
 
   const renderSidebarBadge = (badgeType?: SidebarNavItem['badgeType']) => {
-    if (!badgeType || sidebarCollapsed) return null;
+    if (!badgeType || (sidebarCollapsed && !mobileDrawerOpen)) return null;
     if (badgeType === 'pos') {
       return (
         <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold tracking-wide text-white">
@@ -765,19 +756,28 @@ export default function App() {
   return (
     <>
       <div className="no-print flex min-h-screen bg-[#0B122E] text-slate-900 dark:text-slate-100">
-        {/* Desktop Deep Midnight Navy Sidebar (Collapsible Icon Rail) */}
+        {/* Mobile Slide-Over Drawer Backdrop */}
+        {mobileDrawerOpen && (
+          <div
+            onClick={() => setMobileDrawerOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[2px] md:hidden"
+          />
+        )}
+
+        {/* Unified Deep Midnight Navy Sidebar (Slide-over drawer on mobile, collapsible rail on md+) */}
         <aside
-          className={`fixed inset-y-0 left-0 z-40 hidden flex-col bg-[#0B122E] transition-[width] duration-200 ease-out lg:flex ${
-            sidebarCollapsed ? 'w-[66px]' : 'w-[228px]'
-          }`}
+          className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#0B122E] transition-all duration-200 ease-out md:z-40 md:translate-x-0 ${
+            mobileDrawerOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+          } w-[232px] ${sidebarCollapsed ? 'md:w-[66px]' : 'md:w-[228px]'}`}
         >
-          {/* Single Unique Seam-Mounted Collapse/Expand Toggle */}
+          {/* Single Unique Seam-Mounted Collapse/Expand Toggle (Desktop/Tablet only — never overlaps mobile title) */}
           <button
             type="button"
             onClick={toggleSidebarCollapsed}
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="absolute -right-3 top-[18px] z-50 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#0EA5E9] to-[#2563EB] text-white shadow-lg shadow-blue-500/40 ring-[2.5px] ring-[#0B122E] transition-transform duration-200 hover:scale-110 active:scale-95"
+            className="absolute -right-3 top-[18px] z-50 hidden h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#0EA5E9] to-[#2563EB] text-white shadow-lg shadow-blue-500/40 ring-[2.5px] ring-[#0B122E] transition-transform duration-200 hover:scale-110 active:scale-95 md:flex"
           >
             <svg
               width="12"
@@ -799,32 +799,43 @@ export default function App() {
           </button>
 
           <div
-            className={`flex h-[58px] items-center ${
-              sidebarCollapsed ? 'justify-center px-1.5' : 'px-3.5'
+            className={`flex h-[58px] items-center justify-between ${
+              sidebarCollapsed ? 'px-3.5 md:justify-center md:px-1.5' : 'px-3.5'
             }`}
           >
             <BrandLogo
               variant="sidebar"
-              size={sidebarCollapsed ? 32 : 36}
+              size={34}
               shopName={db.pos_settings.shopName}
-              collapsed={sidebarCollapsed}
+              collapsed={sidebarCollapsed && !mobileDrawerOpen}
             />
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(false)}
+              aria-label="Close navigation menu"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white md:hidden"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
 
           <nav
             className={`no-scrollbar flex-1 overflow-y-auto py-2 ${
-              sidebarCollapsed ? 'space-y-1.5 px-1.5' : 'space-y-4 px-2.5'
+              sidebarCollapsed ? 'space-y-4 px-2.5 md:space-y-1.5 md:px-1.5' : 'space-y-4 px-2.5'
             }`}
           >
             {SIDEBAR_GROUPS.map((group, gIdx) => (
               <div key={group.title}>
-                {!sidebarCollapsed ? (
-                  <p className="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                    {group.title}
-                  </p>
-                ) : gIdx > 0 ? (
-                  <div className="mx-2.5 mb-1.5 border-t border-white/10" />
-                ) : null}
+                <p
+                  className={`mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 ${
+                    sidebarCollapsed ? 'md:hidden' : ''
+                  }`}
+                >
+                  {group.title}
+                </p>
+                {sidebarCollapsed && gIdx > 0 && (
+                  <div className="mx-2.5 mb-1.5 hidden border-t border-white/10 md:block" />
+                )}
 
                 <div className="space-y-0.5">
                   {group.items.map((item) => {
@@ -837,10 +848,10 @@ export default function App() {
                         onClick={() => handleSidebarSelect(item)}
                         title={item.label}
                         aria-label={item.label}
-                        className={`relative flex items-center whitespace-nowrap rounded-lg font-medium transition-colors ${
+                        className={`relative flex h-9 items-center whitespace-nowrap rounded-lg font-medium transition-colors ${
                           sidebarCollapsed
-                            ? 'mx-auto h-9 w-9 justify-center'
-                            : 'h-9 w-full gap-2.5 px-3 text-left text-[13px]'
+                            ? 'w-full gap-2.5 px-3 text-left text-[13px] md:mx-auto md:w-9 md:justify-center md:gap-0 md:px-0'
+                            : 'w-full gap-2.5 px-3 text-left text-[13px]'
                         } ${
                           isActive
                             ? 'bg-[#16274d] text-[#60a5fa]'
@@ -854,12 +865,16 @@ export default function App() {
                           />
                         )}
                         <Icon
-                          className={`${sidebarCollapsed ? 'h-[18px] w-[18px]' : 'h-4 w-4'} shrink-0 ${
-                            isActive ? 'text-[#60a5fa]' : 'text-slate-400'
-                          }`}
+                          className={`h-4 w-4 shrink-0 ${
+                            sidebarCollapsed ? 'md:h-[18px] md:w-[18px]' : ''
+                          } ${isActive ? 'text-[#60a5fa]' : 'text-slate-400'}`}
                         />
-                        {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-                        {renderSidebarBadge(item.badgeType)}
+                        <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+                          {item.label}
+                        </span>
+                        <span className={`ml-auto ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+                          {renderSidebarBadge(item.badgeType)}
+                        </span>
                       </button>
                     );
                   })}
@@ -869,7 +884,7 @@ export default function App() {
           </nav>
 
           {/* Bottom Divider + Settings */}
-          <div className={`border-t border-white/10 p-2.5`}>
+          <div className="border-t border-white/10 p-2.5">
             {(() => {
               const Icon = SETTINGS_NAV_ITEM.icon;
               const isActive = isSidebarItemActive(SETTINGS_NAV_ITEM);
@@ -879,10 +894,10 @@ export default function App() {
                   onClick={() => handleSidebarSelect(SETTINGS_NAV_ITEM)}
                   title={SETTINGS_NAV_ITEM.label}
                   aria-label={SETTINGS_NAV_ITEM.label}
-                  className={`relative flex items-center whitespace-nowrap rounded-lg font-medium transition-colors ${
+                  className={`relative flex h-9 items-center whitespace-nowrap rounded-lg font-medium transition-colors ${
                     sidebarCollapsed
-                      ? 'mx-auto h-9 w-9 justify-center'
-                      : 'h-9 w-full gap-2.5 px-3 text-left text-[13px]'
+                      ? 'w-full gap-2.5 px-3 text-left text-[13px] md:mx-auto md:w-9 md:justify-center md:gap-0 md:px-0'
+                      : 'w-full gap-2.5 px-3 text-left text-[13px]'
                   } ${
                     isActive
                       ? 'bg-[#16274d] text-[#60a5fa]'
@@ -896,11 +911,13 @@ export default function App() {
                     />
                   )}
                   <Icon
-                    className={`${sidebarCollapsed ? 'h-[18px] w-[18px]' : 'h-4 w-4'} shrink-0 ${
-                      isActive ? 'text-[#60a5fa]' : 'text-slate-400'
-                    }`}
+                    className={`h-4 w-4 shrink-0 ${
+                      sidebarCollapsed ? 'md:h-[18px] md:w-[18px]' : ''
+                    } ${isActive ? 'text-[#60a5fa]' : 'text-slate-400'}`}
                   />
-                  {!sidebarCollapsed && <span className="truncate">{SETTINGS_NAV_ITEM.label}</span>}
+                  <span className={`truncate ${sidebarCollapsed ? 'md:hidden' : ''}`}>
+                    {SETTINGS_NAV_ITEM.label}
+                  </span>
                 </button>
               );
             })()}
@@ -909,21 +926,24 @@ export default function App() {
 
         {/* Rounded Main Workspace Shell */}
         <div
-          className={`flex min-w-0 flex-1 flex-col transition-[padding] duration-200 ease-out lg:py-2 lg:pr-2 ${
-            sidebarCollapsed ? 'lg:pl-[66px]' : 'lg:pl-[228px]'
+          className={`flex min-w-0 flex-1 flex-col p-1.5 transition-[padding] duration-200 ease-out md:py-2 md:pr-2 ${
+            sidebarCollapsed ? 'md:pl-[66px]' : 'md:pl-[228px]'
           }`}
         >
-          <div className="flex min-h-screen flex-1 flex-col bg-[#F1F5F9] dark:bg-[#0c1328] lg:min-h-[calc(100vh-1rem)] lg:overflow-hidden lg:rounded-[18px] lg:shadow-2xl">
-            {/* Slim Responsive Top Header with Global Search Bar */}
-            <header className="sticky top-0 z-20 flex h-12 items-center justify-between gap-3 border-b border-slate-200/70 bg-white/90 px-3.5 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#101831]/90 lg:h-[52px] lg:rounded-t-[18px] lg:px-5">
-              {/* Mobile Brand Logo */}
-              <div className="flex min-w-0 items-center lg:hidden">
-                <BrandLogo variant="mobile" size={30} shopName={db.pos_settings.shopName} />
-              </div>
-
-              {/* Desktop Active View Heading */}
-              <div className="hidden shrink-0 items-center lg:flex">
-                <h1 className="whitespace-nowrap pl-1 text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <div className="flex min-h-[calc(100vh-0.75rem)] flex-1 flex-col overflow-hidden rounded-[14px] bg-[#F1F5F9] shadow-2xl dark:bg-[#0c1328] md:min-h-[calc(100vh-1rem)] md:rounded-[18px]">
+            {/* Unified Slim Top Header with 3-line Mobile Drawer Button & Global Search Bar */}
+            <header className="sticky top-0 z-20 flex h-[48px] items-center justify-between gap-2 rounded-t-[14px] border-b border-slate-200/70 bg-white/90 px-2.5 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#101831]/90 md:h-[52px] md:gap-3 md:rounded-t-[18px] md:pl-5 md:pr-5">
+              {/* Mobile 3-line Drawer Toggle + Active View Heading */}
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerOpen(true)}
+                  aria-label="Open navigation menu"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 md:hidden"
+                >
+                  <Menu className="h-4 w-4" />
+                </button>
+                <h1 className="whitespace-nowrap text-sm font-extrabold tracking-tight text-slate-900 dark:text-white md:text-base">
                   {currentNav.label}
                 </h1>
               </div>
@@ -931,7 +951,7 @@ export default function App() {
               {/* Center Global Search Bar */}
               <GlobalSearchBar db={db} onNavigate={setActiveTab} />
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={handleToggleTheme}
@@ -945,22 +965,21 @@ export default function App() {
                   )}
                 </button>
 
-                {/* Desktop-only top bar quick New Sale (mobile uses raised center FAB) */}
                 {activeTab !== 'sales' && activeTab !== 'home' && (
                   <button
                     type="button"
                     onClick={() => setActiveTab('sales')}
-                    className="hidden h-8 items-center gap-1.5 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] px-3.5 text-xs font-bold text-white shadow-md shadow-blue-500/25 lg:inline-flex"
+                    className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#0EA5E9] to-[#2563EB] px-2.5 text-xs font-bold text-white shadow-md shadow-blue-500/25 sm:gap-1.5 sm:px-3.5"
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    New Sale
+                    <span className="hidden sm:inline">New Sale</span>
                   </button>
                 )}
               </div>
             </header>
 
-            {/* Active Module Content (padded bottom for mobile bottom nav) */}
-            <main className="flex-1 p-3 pb-22 sm:p-4 lg:p-4 lg:pb-5">
+            {/* Active Module Content */}
+            <main className="flex-1 p-2.5 sm:p-4 sm:pb-5">
               {activeTab === 'home' && (
                 <HomeDashboard
                   sales={db.pos_sales}
@@ -1097,153 +1116,6 @@ export default function App() {
             </main>
           </div>
         </div>
-
-        {/* Fixed Native-App Mobile Bottom Navigation Bar */}
-        <nav
-          aria-label="Mobile navigation"
-          className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-md dark:border-slate-800 dark:bg-[#0B122E]/95 lg:hidden"
-        >
-          <div className="mx-auto grid h-16 max-w-lg grid-cols-5 items-center">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('home');
-                setMoreOpen(false);
-              }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
-                activeTab === 'home'
-                  ? 'text-blue-600 dark:text-sky-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <Home className="h-5 w-5" />
-              Home
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('pos-khata');
-                setMoreOpen(false);
-              }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
-                activeTab === 'pos-khata'
-                  ? 'text-blue-600 dark:text-sky-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <BookOpen className="h-5 w-5" />
-              Khata
-            </button>
-
-            {/* Floating Center + SALE Button */}
-            <div className="flex justify-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('sales');
-                  setMoreOpen(false);
-                }}
-                aria-label="New Sale POS"
-                className="-mt-7 flex h-14 w-14 flex-col items-center justify-center rounded-full bg-gradient-to-br from-[#0EA5E9] via-[#2563EB] to-[#4F46E5] text-white shadow-lg shadow-blue-600/40 ring-4 ring-white transition-transform active:scale-95 dark:ring-[#0B122E]"
-              >
-                <Plus className="h-6 w-6 stroke-[2.75]" />
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setActiveTab('order-khata');
-                setMoreOpen(false);
-              }}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
-                activeTab === 'order-khata'
-                  ? 'text-blue-600 dark:text-sky-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <ClipboardList className="h-5 w-5" />
-              Orders
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMoreOpen(true)}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold ${
-                MORE_SHEET_ITEMS.some((i) => i.id === activeTab) || moreOpen
-                  ? 'text-blue-600 dark:text-sky-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <LayoutGrid className="h-5 w-5" />
-              More
-            </button>
-          </div>
-        </nav>
-
-        {/* Mobile "More" Slide-Up Sheet Menu */}
-        {moreOpen && (
-          <div
-            className="no-print fixed inset-0 z-50 flex flex-col justify-end bg-slate-950/60 backdrop-blur-[2px] lg:hidden"
-            onClick={() => setMoreOpen(false)}
-          >
-            <div
-              className="rounded-t-3xl bg-white p-5 pb-8 shadow-2xl dark:bg-[#131c36]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <div>
-                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-                    All Modules
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {db.pos_settings.billingMode} Mode · {db.pos_settings.paperSize} Printer
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMoreOpen(false)}
-                  aria-label="Close menu"
-                  className="rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-                {MORE_SHEET_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const active = activeTab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveTab(item.id);
-                        setMoreOpen(false);
-                      }}
-                      className={`flex flex-col items-center gap-2 rounded-2xl p-3 text-center transition-colors ${
-                        active
-                          ? 'bg-blue-50 ring-2 ring-blue-500 dark:bg-sky-500/15 dark:ring-sky-400'
-                          : 'bg-slate-50 hover:bg-slate-100 dark:bg-slate-900/70 dark:hover:bg-slate-800'
-                      }`}
-                    >
-                      <span
-                        className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br ${item.color} text-white shadow-sm`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
-                        {item.label}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
 
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       </div>

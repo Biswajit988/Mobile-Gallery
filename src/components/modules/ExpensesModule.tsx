@@ -75,7 +75,7 @@ export function ExpensesModule({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <KpiCard
           tone="rose"
           icon={Wallet}
@@ -100,9 +100,9 @@ export function ExpensesModule({
                 setDate(toDateInputValue());
                 setModalOpen(true);
               }}
-              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 text-xs font-bold text-violet-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-violet-50"
+              className="inline-flex h-6 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-white px-2 text-[9px] font-bold text-violet-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-violet-50 sm:h-9 sm:gap-1.5 sm:rounded-lg sm:px-3.5 sm:text-xs"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
               Add Expense
             </button>
           }

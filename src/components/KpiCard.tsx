@@ -60,27 +60,33 @@ export function KpiCard({ tone, icon: Icon, label, value, subtext, action }: Kpi
   const s = TONE_STYLES[tone];
   return (
     <div
-      className={`flex items-center justify-between gap-3 rounded-[14px] p-3.5 text-white ${s.card}`}
+      className={`flex h-full flex-col justify-between gap-2 rounded-[12px] p-2.5 text-white sm:flex-row sm:items-center sm:gap-3 sm:rounded-[14px] sm:p-3.5 ${s.card}`}
     >
       <div className="min-w-0">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
           <span
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ${s.iconText}`}
+            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white shadow-sm sm:h-8 sm:w-8 ${s.iconText}`}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-3 w-3 sm:h-4 sm:w-4" />
           </span>
-          <span className={`truncate text-[11px] font-semibold uppercase tracking-wider ${s.labelText}`}>
+          <span
+            className={`truncate text-[9px] font-semibold uppercase tracking-wide sm:text-[11px] sm:tracking-wider ${s.labelText}`}
+          >
             {label}
           </span>
         </div>
-        <div className="mt-2.5">
-          <div className="font-mono text-lg font-extrabold tabular-nums tracking-tight sm:text-xl">
+        <div className="mt-1.5 sm:mt-2.5">
+          <div className="truncate font-mono text-sm font-extrabold tabular-nums tracking-tight sm:text-xl">
             {value}
           </div>
-          {subtext && <p className={`mt-0.5 text-[11px] tabular-nums ${s.subText}`}>{subtext}</p>}
+          {subtext && (
+            <p className={`mt-0.5 truncate text-[9px] tabular-nums sm:text-[11px] ${s.subText}`}>
+              {subtext}
+            </p>
+          )}
         </div>
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="shrink-0 self-start sm:self-center">{action}</div>}
     </div>
   );
 }

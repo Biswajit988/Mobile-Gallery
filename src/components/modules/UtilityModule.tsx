@@ -415,7 +415,7 @@ export function UtilityModule({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3 xl:grid-cols-4">
           {filteredTools.map((tool) => {
             const Icon = tool.icon;
             return (
@@ -423,25 +423,25 @@ export function UtilityModule({
                 key={tool.id}
                 type="button"
                 onClick={() => setActiveTool(tool.id)}
-                className="group relative flex min-h-[64px] items-center justify-between gap-2.5 overflow-hidden rounded-xl border border-slate-200/80 bg-white px-3.5 py-2.5 text-left shadow-[0_4px_14px_-8px_rgba(15,23,42,0.08)] transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_10px_20px_-10px_rgba(15,23,42,0.14)] focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:border-[#1e2c52] dark:bg-[#0f1730] dark:shadow-none dark:hover:border-[#2d4278] dark:hover:bg-[#141f3f]"
+                className="group relative flex min-h-[52px] items-center justify-between gap-2 overflow-hidden rounded-xl border border-slate-200/80 bg-white px-2.5 py-2 text-left shadow-[0_4px_14px_-8px_rgba(15,23,42,0.08)] transition-all duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_10px_20px_-10px_rgba(15,23,42,0.14)] focus:outline-none focus:ring-2 focus:ring-blue-500/40 sm:min-h-[64px] sm:gap-2.5 sm:px-3.5 sm:py-2.5 dark:border-[#1e2c52] dark:bg-[#0f1730] dark:shadow-none dark:hover:border-[#2d4278] dark:hover:bg-[#141f3f]"
               >
                 <span
                   aria-hidden="true"
                   className={`absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full ${tool.accentBar}`}
                 />
 
-                <div className="flex min-w-0 items-center gap-3 pl-0.5">
+                <div className="flex min-w-0 items-center gap-2 pl-0.5 sm:gap-3">
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105 ${tool.iconBox}`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105 sm:h-9 sm:w-9 ${tool.iconBox}`}
                   >
-                    <Icon className={`h-4 w-4 ${tool.iconColor}`} />
+                    <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${tool.iconColor}`} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                    <p className="truncate text-[11px] font-semibold leading-snug text-slate-900 sm:text-[13px] dark:text-slate-100">
                       {tool.title}
                     </p>
                     {tool.id === 'notes' && openNotesCount > 0 && (
-                      <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                      <p className="text-[9px] font-medium text-slate-500 sm:text-[10px] dark:text-slate-400">
                         {openNotesCount} pending
                       </p>
                     )}
@@ -449,7 +449,7 @@ export function UtilityModule({
                 </div>
 
                 <ExternalLink
-                  className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${tool.openColor}`}
+                  className={`h-3 w-3 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5 ${tool.openColor}`}
                 />
               </button>
             );

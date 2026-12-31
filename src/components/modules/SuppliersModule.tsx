@@ -144,7 +144,7 @@ export function SuppliersModule({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <KpiCard tone="indigo" icon={Truck} label="Total Suppliers" value={suppliers.length} />
         <KpiCard
           tone="cyan"
@@ -156,9 +156,9 @@ export function SuppliersModule({
               type="button"
               onClick={() => openPurchaseModal()}
               disabled={suppliers.length === 0 || products.length === 0}
-              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3 text-xs font-bold text-cyan-700 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-cyan-50 disabled:opacity-60"
+              className="inline-flex h-6 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-white px-2 text-[9px] font-bold text-cyan-700 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-cyan-50 disabled:opacity-60 sm:h-9 sm:gap-1.5 sm:rounded-lg sm:px-3 sm:text-xs"
             >
-              <PackagePlus className="h-3.5 w-3.5" />
+              <PackagePlus className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
               Purchase
             </button>
           }
@@ -175,9 +175,9 @@ export function SuppliersModule({
                 setEditing(emptySupplier());
                 setSupplierModal(true);
               }}
-              className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 text-xs font-bold text-orange-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-orange-50"
+              className="inline-flex h-6 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-white px-2 text-[9px] font-bold text-orange-600 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-orange-50 sm:h-9 sm:gap-1.5 sm:rounded-lg sm:px-3.5 sm:text-xs"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-2.5 w-2.5 sm:h-3.5 sm:w-3.5" />
               Add Supplier
             </button>
           }
